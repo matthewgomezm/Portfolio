@@ -118,6 +118,28 @@ export const experience: Entry[] = [
 
 export const projects: Entry[] = [
   {
+    title: "Detecting AI-generated images",
+    org: "Computer Vision (EEL 4930) final project",
+    tags: ["Python", "PyTorch", "Diffusion models", "Claude Code"],
+    body: [
+      [
+        "I reproduced ",
+        { text: "DID", href: "https://arxiv.org/abs/2602.23732" },
+        ", a CVPR 2026 method that spots AI-generated images by rebuilding each one twice with a diffusion model and classifying the reconstruction errors. Fakes come back closer to the original than real photos do.",
+      ],
+      [
+        "I set up the reconstruction stage with an AI-native workflow in Claude Code. I directed it to turn the paper's official code into a reproducible pipeline on a remote GPU, with configs, seeded runs, experiment logging, and tests that check it still matches the original. I reviewed each step and the results. That got me from paper to 30,000 reconstructed images (about 26 GPU-hours) fast, and left my time for the part I designed myself: the classifier.",
+      ],
+      [
+        "My classifier, HF-ResNet, feeds fixed Laplacian and Sobel edge filters into the network, keeps early layers at full resolution, and drops the deepest stage, so it looks at fine pixel detail instead of objects. On real and ADM-generated LSUN bedrooms, it matched the paper's ResNet-50, both above 99% accuracy, with roughly a third of the parameters.",
+      ],
+      [
+        "I also found that both models partly learned file format (real photos were JPEGs, fakes were PNGs), retrained to remove that shortcut, and tested both against compression, blur, noise and resizing.",
+      ],
+    ],
+    repo: "https://github.com/matthewgomezm/ComputerVision_CourseProject",
+  },
+  {
     title: "Electric uncrewed boat for ASNE PEP",
     org: "Senior design capstone, Florida State University",
     media: {
