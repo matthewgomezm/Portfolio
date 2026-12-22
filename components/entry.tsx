@@ -20,7 +20,7 @@ function GraphicPanel({ media, className }: { media: Extract<Media, { kind: "gra
   );
 }
 
-function Credit({ children }: { children: string }) {
+export function Credit({ children }: { children: string }) {
   return <figcaption className="mt-2 font-caption text-xs text-muted-foreground">{children}</figcaption>;
 }
 

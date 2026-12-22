@@ -245,6 +245,7 @@ export type OtherExperience = {
     width: number;
     height: number;
     smaller?: { src: string; width: number }[];
+    credit?: string;
   };
 };
 
@@ -263,6 +264,23 @@ export const otherExperiences: OtherExperience[] = [
       width: 900,
       height: 1200,
       smaller: [{ src: "/iros-600.webp", width: 600 }],
+    },
+  },
+  {
+    title: "Spectrum Sizzle workshop",
+    href: "https://www.nyit.edu/news/articles/students-learn-about-spectrum-technology-from-industry-experts/",
+    date: "Jun 2025",
+    place: "New York Tech, Old Westbury, NY",
+    body: [
+      "Attended a four-day undergraduate workshop on wireless spectrum, led by the National Science Foundation-funded SMART Hub. I was one of 39 students from 15 universities. Lectures covered wireless communications, radar, circuit design and spectrum policy, and the labs included finding signals with spectrum analyzers, analyzing radar data and soldering filter circuits.",
+    ],
+    photo: {
+      src: "/spectrum-sizzle.webp",
+      alt: "Students, faculty and industry experts from the Spectrum Sizzle workshop posing together outdoors on campus",
+      width: 1280,
+      height: 720,
+      smaller: [{ src: "/spectrum-sizzle-720.webp", width: 720 }],
+      credit: "Photo: New York Tech.",
     },
   },
 ];
