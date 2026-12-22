@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { EntryList, Paragraph } from "@/components/entry";
+import { Credit, EntryList, Paragraph } from "@/components/entry";
 import { Page } from "@/components/page";
-import { experience, otherExperiences } from "@/lib/content";
+import { experience, otherExperiences, type OtherExperience } from "@/lib/content";
 import { asset } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Experience" };
@@ -30,24 +30,31 @@ export default function ExperiencePage() {
             <div className="max-w-[75ch] text-sm">
               <Paragraph parts={entry.body} />
             </div>
-            {entry.photo && (
-              // eslint-disable-next-line @next/next/no-img-element -- static export, widths are pre-built
-              <img
-                src={asset(entry.photo.src)}
-                srcSet={[...(entry.photo.smaller ?? []), entry.photo]
-                  .map((file) => `${asset(file.src)} ${file.width}w`)
-                  .join(", ")}
-                sizes="(min-width: 480px) 420px, 100vw"
-                alt={entry.photo.alt}
-                width={entry.photo.width}
-                height={entry.photo.height}
-                loading="lazy"
-                className="h-auto w-full max-w-[420px] rounded-[4px] bg-muted"
-              />
-            )}
+            {entry.photo && <Photo photo={entry.photo} />}
           </article>
         ))}
       </section>
     </Page>
+  );
+}
+
+// Wide photos get more room than tall ones.
+function Photo({ photo }: { photo: NonNullable<OtherExperience["photo"]> }) {
+  const maxWidth = photo.width > photo.height ? 640 : 420;
+  return (
+    <figure style={{ maxWidth }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, widths are pre-built */}
+      <img
+        src={asset(photo.src)}
+        srcSet={[...(photo.smaller ?? []), photo].map((file) => `${asset(file.src)} ${file.width}w`).join(", ")}
+        sizes={`(min-width: ${maxWidth + 32}px) ${maxWidth}px, 100vw`}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        loading="lazy"
+        className="h-auto w-full rounded-[4px] bg-muted"
+      />
+      {photo.credit && <Credit>{photo.credit}</Credit>}
+    </figure>
   );
 }
