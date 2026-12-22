@@ -12,6 +12,8 @@ export type TextPart = string | { text: string; href: string };
 export type Entry = {
   title: string;
   org: string;
+  // Shown as written, e.g. "Oct 2025 – Present".
+  dates?: string;
   tags?: string[];
   media?: Media;
   // Each inner array is one paragraph; link parts render as inline links.
@@ -19,7 +21,7 @@ export type Entry = {
   repo?: string;
 };
 
-// Anchor id for an entry, used by the work index and in-page links.
+// URL slug for an entry, e.g. /projects/<slug>/.
 export function entryId(entry: Entry) {
   return entry.title
     .toLowerCase()
@@ -61,6 +63,18 @@ const go2VisionV1: Clip = {
   height: 720,
 };
 
+// A vision policy on real stairs, cropped to widescreen from a vertical phone
+// video. The end dissolves into the first frame so the loop has no jump.
+const go2Stairs: Clip = {
+  name: "Stairs",
+  sources: [{ src: "/go2-stairs.mp4", type: "video/mp4" }],
+  poster: "/go2-stairs-poster.webp",
+  label: "A Unitree Go2 quadruped running my vision policy, climbing a flight of indoor steps and walking back down",
+  caption: "My vision policy taking our Unitree Go2 up and down a flight of steps.",
+  width: 960,
+  height: 540,
+};
+
 const mjlabTeacher: Clip = {
   name: "Simulation",
   sources: [{ src: "/vision.mp4", type: "video/mp4" }],
@@ -75,24 +89,40 @@ export const experience: Entry[] = [
   {
     title: "Robotics Research Intern",
     org: "Aeropropulsion, Mechatronics & Energy Center, Optimal Robotics Lab",
+    dates: "Oct 2025 – Present",
     tags: ["MuJoCo Warp / mjlab", "ROS 2", "C++", "Python"],
     // Different policies in one frame: the perception teacher in simulation, the
-    // basic locomotion policy on hardware, and the first vision deployment.
-    media: { kind: "video", clips: [mjlabTeacher, go2Locomotion, go2VisionV1] },
+    // basic locomotion policy on hardware, the first vision deployment, and stairs.
+    media: { kind: "video", clips: [mjlabTeacher, go2Locomotion, go2VisionV1, go2Stairs] },
     body: [
       [
         "I use reinforcement learning to build a perception pipeline for our legged robots.",
       ],
       [
-        "The clip above starts in simulation: a trained policy walking with ray casts as its vision source. If you know the teacher–student paradigm, this is a teacher policy. Locomotion shows a basic policy without vision running on our Go2, and Vision v1 is the first deployment of my vision policy on it.",
+        "The clip above starts in simulation: a trained policy walking with ray casts as its vision source. If you know the teacher–student paradigm, this is a teacher policy. Locomotion shows a basic policy without vision running on our Go2, and Vision v1 is the first deployment of my vision policy on it. In Stairs, my vision policy takes it up a flight of steps and back down.",
       ],
       ["Current work lives in the go2_mjlab repo."],
     ],
     repo: "https://github.com/matthewgomezm/go2_mjlab",
   },
   {
+    title: "Full-Stack Engineer Intern",
+    org: "Synthforce AI, remote",
+    dates: "May 2026 – Aug 2026",
+    tags: ["Next.js", "Agile"],
+    body: [
+      [
+        "I architected the technical roadmap for an HR AI SaaS startup, working alongside students at Cornell University.",
+      ],
+      [
+        "I worked in a small team of developers through the initial design phase, using Agile methods to define product requirements and sprint goals. I also deployed the company's landing page in Next.js, its first front-end presence.",
+      ],
+    ],
+  },
+  {
     title: "Web Developer",
     org: "MGStack",
+    dates: "Oct 2025 – Present",
     tags: ["Next.js", "React", "Tailwind CSS"],
     media: {
       kind: "image",
@@ -198,8 +228,9 @@ export const projects: Entry[] = [
   },
 ];
 
-// Things done in person: conferences, competitions, demos. Newest first.
-export type FieldEntry = {
+// Conferences, competitions, demos: listed under "Other Experiences" on the
+// Experience page. Newest first.
+export type OtherExperience = {
   title: string;
   href?: string;
   // Shown as written, e.g. "Sep 2026".
@@ -217,7 +248,7 @@ export type FieldEntry = {
   };
 };
 
-export const field: FieldEntry[] = [
+export const otherExperiences: OtherExperience[] = [
   {
     title: "IROS 2026",
     href: "https://2026.ieee-iros.org/",
