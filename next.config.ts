@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
    */
   basePath: BASE_PATH,
 
+  // Emit /projects/index.html rather than projects.html, which GitHub Pages
+  // can't serve next to a /projects/ folder.
+  trailingSlash: true,
+
   /**
    * Disable server-based image optimization. Next.js does not support
    * dynamic features with static exports.

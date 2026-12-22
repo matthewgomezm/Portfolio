@@ -12,3 +12,20 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/mgomezmorales",
   formspree: "https://formspree.io/f/mnjgbepe",
 };
+
+// The left-hand sidebar.
+export const author = {
+  name: "Matthew Gomez-Morales",
+  avatar: "/portrait.webp",
+  bio: "Computer engineering senior",
+  location: "Tallahassee, FL",
+  employer: "Florida State University",
+};
+
+// The top bar, in order. Deleting a line hides the link but keeps the page.
+export const navigation = [
+  { href: "/experience/", label: "Experience" },
+  { href: "/projects/", label: "Portfolio" },
+  { href: "/resume/", label: "Resume" },
+  { href: "/contact/", label: "Contact" },
+];

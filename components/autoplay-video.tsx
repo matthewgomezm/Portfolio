@@ -132,7 +132,7 @@ export function AutoplayVideo({
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute right-2 bottom-2 grid size-11 place-items-center rounded-sm bg-black/55 text-white transition-[background-color,transform] duration-150 hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-[#ceb888] focus-visible:outline-none active:scale-95 sm:right-3 sm:bottom-3"
+        className="absolute right-2 bottom-2 grid size-11 place-items-center rounded-sm bg-black/55 text-white transition-[background-color,transform] duration-150 hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none active:scale-95 sm:right-3 sm:bottom-3"
       >
         {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
       </button>
