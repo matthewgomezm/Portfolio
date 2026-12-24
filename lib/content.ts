@@ -214,6 +214,56 @@ export const projects: Entry[] = [
     repo: "https://github.com/matthewgomezm/TI-RSLK-Max",
   },
   {
+    title: "Single-cycle ARM processor",
+    org: "Computer Architecture (EEL 4713) project",
+    dates: "Spring 2026",
+    tags: ["Logisim", "Computer architecture", "ARM / LEGv8"],
+    media: {
+      kind: "image",
+      src: "/legv8-datapath.webp",
+      alt: "Block diagram of the processor: program counter, instruction memory, control unit, registers, ALU and data memory, with results written back to the registers",
+      width: 1200,
+      height: 720,
+      credit: "Simplified view of the datapath I built in Logisim.",
+    },
+    // The control unit decodes CBZ, but Branch and Zero are not wired to the PC,
+    // so the copy must not say it handles branches.
+    body: [
+      [
+        "I designed a 64-bit processor in Logisim, based on LEGv8, a teaching subset of the ARMv8 instruction set. It loads, stores, adds and subtracts, finishing each instruction in one clock cycle.",
+      ],
+      [
+        "I built each part as its own circuit: a file of 32 registers, the ALU and its control, sign extension, and the instruction and data memories. The control unit is a lookup table: the instruction's opcode picks a row, and that row sets the signals that steer the rest of the processor.",
+      ],
+    ],
+  },
+  {
+    title: "Telling metal from plastic by sound",
+    org: "Signals and Systems (EEL 3135) project",
+    dates: "Summer 2026",
+    tags: ["MATLAB", "FFT", "Signal processing"],
+    media: {
+      kind: "image",
+      src: "/tap-spectra.webp",
+      alt: "Two frequency plots. The metal bottle shows a few narrow spikes and a total power of 36. The plastic cutting board shows a broad cluster of peaks below 0.5 kHz and a total power of 768.",
+      width: 1200,
+      height: 720,
+      credit: "One test recording of each material. The cutoff between them is 300.",
+    },
+    body: [
+      [
+        "A MATLAB program that listens to a pen tap and says whether the object is metal or plastic. It got all 20 test recordings right, using a metal water bottle and a plastic cutting board.",
+      ],
+      [
+        "My first idea was to compare the loudest frequency of each tap, but the two materials overlapped. Metal rings at a few sharp frequencies while plastic spreads its energy out, so I switched to adding up the power across the whole normalized spectrum. Ten training recordings gave me a clear gap to put the cutoff in.",
+      ],
+      [
+        "It's a small test: one object per material, recorded on a laptop in a quiet room. Next I'd try more materials and a fixed striker, so every tap lands with the same force.",
+      ],
+    ],
+    repo: "https://github.com/matthewgomezm/tap-material-classifier",
+  },
+  {
     title: "README generator with local LLMs",
     org: "Personal project",
     tags: ["Python", "Ollama", "Shell"],
@@ -225,6 +275,32 @@ export const projects: Entry[] = [
       ],
     ],
     repo: "https://github.com/matthewgomezm/ReadMeGen",
+  },
+];
+
+// Merged contributions to other people's projects: listed under "Open Source" on
+// the Portfolio and home pages. Newest first.
+export type Contribution = {
+  project: string;
+  href: string;
+  // What the change did, as a short label.
+  title: string;
+  // Shown as written, e.g. "Dec 2026".
+  date: string;
+  body: TextPart[];
+};
+
+export const contributions: Contribution[] = [
+  {
+    project: "PennyGate",
+    href: "https://github.com/JacksonHoran/pennygate",
+    title: "API health check for Docker",
+    date: "Dec 2026",
+    body: [
+      "PennyGate is an open-source LLM gateway in early development, designed to control AI costs and let apps switch providers without code changes. I added a health check to its Docker setup, so Docker now reports whether the API is answering requests, not only that its container started. The maintainer reviewed and merged it in ",
+      { text: "pull request 67", href: "https://github.com/JacksonHoran/pennygate/pull/67" },
+      ".",
+    ],
   },
 ];
 

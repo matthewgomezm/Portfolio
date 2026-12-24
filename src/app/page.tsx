@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Paragraph } from "@/components/entry";
 import { Page } from "@/components/page";
-import { entryId, experience, projects } from "@/lib/content";
+import { contributions, entryId, experience, projects } from "@/lib/content";
 
 const [research] = experience;
 
@@ -31,6 +31,19 @@ export default function Home() {
             </Link>
             <br />
             {project.org}
+          </li>
+        ))}
+      </ul>
+
+      <h2>Open Source</h2>
+      <ul>
+        {contributions.map((entry) => (
+          <li key={entry.title}>
+            <Link href="/projects/#open-source" className="text-link">
+              {entry.project}
+            </Link>
+            <br />
+            {entry.title}
           </li>
         ))}
       </ul>
