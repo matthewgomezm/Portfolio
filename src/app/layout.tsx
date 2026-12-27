@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthorProfile } from "@/components/author-profile";
 import { Masthead } from "@/components/masthead";
 import { SiteFooter } from "@/components/site-footer";
+import { VisitCounter } from "@/components/visit-counter";
 
 export const metadata: Metadata = {
   title: {
@@ -50,6 +51,7 @@ export default function RootLayout({
           </main>
         </div>
         <SiteFooter />
+        <VisitCounter />
       </body>
     </html>
   );

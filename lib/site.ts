@@ -13,6 +13,10 @@ export const links = {
   formspree: "https://formspree.io/f/mnjgbepe",
 };
 
+// The site code from GoatCounter (the first part of <code>.goatcounter.com, where
+// the visitor stats are). Leave it empty to turn counting off.
+export const GOATCOUNTER_CODE: string = "matthewgomez";
+
 // The left-hand sidebar.
 export const author = {
   name: "Matthew Gomez-Morales",
