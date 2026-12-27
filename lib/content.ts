@@ -278,28 +278,47 @@ export const projects: Entry[] = [
   },
 ];
 
-// Merged contributions to other people's projects: listed under "Open Source" on
-// the Portfolio and home pages. Newest first.
+// Open source projects with merged contributions: listed under "Open Source" on
+// the Portfolio and home pages. One entry per project, its changes newest first.
 export type Contribution = {
   project: string;
   href: string;
-  // What the change did, as a short label.
-  title: string;
-  // Shown as written, e.g. "Dec 2026".
-  date: string;
-  body: TextPart[];
+  // What the project is, and how the contributions were received.
+  about: string;
+  changes: {
+    // What the change did, as a short label.
+    title: string;
+    // Shown as written, e.g. "Dec 2026".
+    date: string;
+    body: TextPart[];
+  }[];
 };
 
 export const contributions: Contribution[] = [
   {
     project: "PennyGate",
     href: "https://github.com/JacksonHoran/pennygate",
-    title: "API health check for Docker",
-    date: "Dec 2026",
-    body: [
-      "PennyGate is an open-source LLM gateway in early development, designed to control AI costs and let apps switch providers without code changes. I added a health check to its Docker setup, so Docker now reports whether the API is answering requests, not only that its container started. The maintainer reviewed and merged it in ",
-      { text: "pull request 67", href: "https://github.com/JacksonHoran/pennygate/pull/67" },
-      ".",
+    about:
+      "An open-source LLM gateway in early development, designed to control AI costs and let apps switch providers without code changes. The maintainer reviewed and merged both of my contributions.",
+    changes: [
+      {
+        title: "Script for common development commands",
+        date: "Dec 2026",
+        body: [
+          "I wrote a Bash script that gives contributors one short command each for setup, Docker, database migrations, tests and the full set of code checks. I also wrote 29 tests for it and updated the setup docs to use it (",
+          { text: "pull request 70", href: "https://github.com/JacksonHoran/pennygate/pull/70" },
+          ").",
+        ],
+      },
+      {
+        title: "API health check for Docker",
+        date: "Dec 2026",
+        body: [
+          "I added a health check to the Docker setup, so Docker now reports whether the API is answering requests, not only that its container started (",
+          { text: "pull request 67", href: "https://github.com/JacksonHoran/pennygate/pull/67" },
+          ").",
+        ],
+      },
     ],
   },
 ];

@@ -38,12 +38,15 @@ export default function Home() {
       <h2>Open Source</h2>
       <ul>
         {contributions.map((entry) => (
-          <li key={entry.title}>
+          <li key={entry.project}>
             <Link href="/projects/#open-source" className="text-link">
               {entry.project}
             </Link>
-            <br />
-            {entry.title}
+            {entry.changes.map((change) => (
+              <span key={change.title} className="block">
+                {change.title}
+              </span>
+            ))}
           </li>
         ))}
       </ul>
