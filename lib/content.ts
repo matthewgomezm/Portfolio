@@ -198,7 +198,7 @@ export const projects: Entry[] = [
   {
     title: "TI-RSLK MAX line‑following robot",
     org: "Advanced Microprocessor System Design",
-    tags: ["Embedded C/C++", "PID control"],
+    tags: ["Embedded C", "PWM motor control"],
     media: {
       kind: "image",
       src: "/rslk.webp",
@@ -208,7 +208,7 @@ export const projects: Entry[] = [
     },
     body: [
       [
-        "An autonomous robot that follows a line through complex tracks. I worked on real-time sensor processing, PID motor speed control, and collision fail-safes amongst other embedded system concepts.",
+        "An autonomous robot that follows a line using its infrared sensors. I worked on real-time sensor processing, PWM motor control, bumper stops and recovering when the line is lost.",
       ],
     ],
     repo: "https://github.com/matthewgomezm/TI-RSLK-Max",
