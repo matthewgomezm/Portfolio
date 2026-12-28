@@ -196,6 +196,31 @@ export const projects: Entry[] = [
     ],
   },
   {
+    title: "Sky Arcade",
+    org: "Cloud9 x JetBrains Hackathon 2026, in progress",
+    tags: ["TypeScript", "Phaser", "Vite", "Playwright"],
+    media: {
+      kind: "image",
+      src: "/sky-arcade.webp",
+      alt: "The Sky Arcade menu, with a night sky behind two tiles to pick from: Lightning Strike and Storm Drones",
+      width: 1280,
+      height: 720,
+      credit: "The game menu so far.",
+    },
+    body: [
+      [
+        "I'm building a browser arcade of quick reaction and aim games for the Cloud9 x JetBrains Hackathon. It's still a work in progress, with two games playable so far.",
+      ],
+      [
+        "Lightning Strike times how fast you can click a lightning bolt, averaged over five rounds. The wait before each strike changes so you can't learn the rhythm, and clicking early doesn't count. Storm Drones gives you 30 seconds to shoot down moving drones. The longer your streak, the more each hit is worth, but the drones get smaller and leave sooner.",
+      ],
+      [
+        "Players can save a score with their initials and see the day's top 10. I kept the game rules separate from the drawing code so they can be tested on their own, and every push to GitHub runs those tests plus browser tests that click through the game.",
+      ],
+    ],
+    repo: "https://github.com/matthewgomezm/Cloud9xJetBrains_Hackathon",
+  },
+  {
     title: "TI-RSLK MAX line‑following robot",
     org: "Advanced Microprocessor System Design",
     tags: ["Embedded C", "PWM motor control"],
