@@ -201,11 +201,11 @@ export const projects: Entry[] = [
     tags: ["TypeScript", "Phaser", "Vite", "Playwright"],
     media: {
       kind: "image",
-      src: "/sky-arcade.webp",
-      alt: "The Sky Arcade menu, with a night sky behind two tiles to pick from: Lightning Strike and Storm Drones",
+      src: "/sky-arcade-landing.webp",
+      alt: "The Sky Arcade landing screen: the name in gold letters on a starry night sky above clouds, with the prompt 'Tap or press spacebar to play'",
       width: 1280,
-      height: 720,
-      credit: "The game menu so far.",
+      height: 714,
+      credit: "The landing screen so far.",
     },
     body: [
       [
