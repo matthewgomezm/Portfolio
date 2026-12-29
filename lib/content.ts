@@ -371,6 +371,15 @@ export type OtherExperience = {
 
 export const otherExperiences: OtherExperience[] = [
   {
+    title: "Viam Robot Hackathon: Sim to Real",
+    href: "https://luma.com/tsywusfm",
+    date: "Upcoming, Jan 22–23, 2027",
+    place: "New York, NY",
+    body: [
+      "I'm going to Viam's two-day hackathon, where small teams build a complete robotics application on a real robot arm, with a simulator to practice in first.",
+    ],
+  },
+  {
     title: "IROS 2026",
     href: "https://2026.ieee-iros.org/",
     date: "Sep 2026",
